@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0d0d10">
+<title>هرکول | تمرین بدنسازی</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ===== خوش‌آمد ===== -->
+  <section class="screen active" id="s-welcome">
+    <div class="welcome-wrap">
+      <div class="hero-circle">
+        <img src="images/level-1.png" alt="هرکول" onerror="this.remove()">
+        <span class="hero-fallback">هرکول</span>
+      </div>
+      <h1 class="logo">هرکول</h1>
+      <p class="tagline">مربی جیبی تمرین بدنسازی، خونه یا باشگاه</p>
+
+      <ul class="feature-list">
+        <li>برنامه تمرین متناسب با سطح خودت</li>
+        <li>ثبت وزنه و تکرار هر ست</li>
+        <li>تایمر استراحت خودکار</li>
+        <li>ده سطح و شخصیت هرکول</li>
+      </ul>
+
+      <button class="btn primary big" id="btn-start">بزن بریم</button>
+      <p class="hint">چند تا سؤال کوتاه می‌پرسیم تا برنامه‌ات رو بسازیم</p>
+    </div>
+  </section>
+
+  <!-- ===== نوار پیشرفت (مشترک) ===== -->
+  <div id="progress-bar" class="progress hidden">
+    <div class="progress-top">
+      <button class="back-btn" id="btn-back">بازگشت</button>
+      <span class="progress-text" id="progress-text">سؤال ۱ از ۶</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+
+  <!-- ===== هدف ===== -->
+  <section class="screen" id="s-goal">
+    <h2 class="q-title">هدفت از تمرین چیه؟</h2>
+    <p class="q-sub">یکی رو انتخاب کن</p>
+    <div class="options">
+      <button class="opt" data-field="goal" data-value="چربی‌سوزی">
+        <b>کاهش وزن و چربی‌سوزی</b><small>تمرین پرتکرار با استراحت کوتاه</small>
+      </button>
+      <button class="opt" data-field="goal" data-value="عضله‌سازی">
+        <b>عضله‌سازی و حجم</b><small>تمرین با وزنه و افزایش تدریجی فشار</small>
+      </button>
+      <button class="opt" data-field="goal" data-value="قدرت">
+        <b>افزایش قدرت</b><small>تکرار کم، وزنه سنگین، استراحت بیشتر</small>
+      </button>
+      <button class="opt" data-field="goal" data-value="تناسب اندام">
+        <b>تناسب اندام و سلامتی</b><small>ترکیب متعادل برای فرم بدن</small>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== سطح ===== -->
+  <section class="screen" id="s-level">
+    <h2 class="q-title">چقدر سابقه تمرین داری؟</h2>
+    <p class="q-sub">صادق باش تا برنامه درست بشه</p>
+    <div class="options">
+      <button class="opt" data-field="level" data-value="مبتدی">
+        <b>مبتدی</b><small>تازه شروع کردم یا کمتر از ۶ ماه</small>
+      </button>
+      <button class="opt" data-field="level" data-value="متوسط">
+        <b>متوسط</b><small>بین ۶ ماه تا ۲ سال منظم تمرین کردم</small>
+      </button>
+      <button class="opt" data-field="level" data-value="پیشرفته">
+        <b>پیشرفته</b><small>بیشتر از ۲ سال تمرین منظم دارم</small>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== محل تمرین ===== -->
+  <section class="screen" id="s-place">
+    <h2 class="q-title">کجا تمرین می‌کنی؟</h2>
+    <p class="q-sub">هر وقت خواستی می‌تونی عوضش کنی</p>
+    <div class="options">
+      <button class="opt" data-field="place" data-value="خانه">
+        <b>خونه</b><small>فقط با وزن بدن، بدون دمبل و بارفیکس</small>
+      </button>
+      <button class="opt" data-field="place" data-value="باشگاه">
+        <b>باشگاه</b><small>دستگاه، هالتر و دمبل</small>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== روزهای هفته ===== -->
+  <section class="screen" id="s-days">
+    <h2 class="q-title">هفته‌ای چند روز وقت داری؟</h2>
+    <p class="q-sub">روزهایی که مطمئنی می‌تونی تمرین کنی</p>
+    <div class="options grid">
+      <button class="opt center" data-field="days" data-value="2"><b>۲ روز</b></button>
+      <button class="opt center" data-field="days" data-value="3"><b>۳ روز</b></button>
+      <button class="opt center" data-field="days" data-value="4"><b>۴ روز</b></button>
+      <button class="opt center" data-field="days" data-value="5"><b>۵ روز</b></button>
+      <button class="opt center" data-field="days" data-value="6"><b>۶ روز</b></button>
+    </div>
+  </section>
+
+  <!-- ===== مشخصات بدنی ===== -->
+  <section class="screen" id="s-body">
+    <h2 class="q-title">مشخصاتت رو بگو</h2>
+    <p class="q-sub">این بخش اختیاریه، می‌تونی رد کنی</p>
+
+    <div class="field">
+      <label>جنسیت</label>
+      <div class="chips">
+        <button class="chip" data-field="gender" data-value="مرد">مرد</button>
+        <button class="chip" data-field="gender" data-value="زن">زن</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>سن (سال)</label>
+      <input type="number" id="in-age" inputmode="numeric" placeholder="مثلاً 24">
+    </div>
+
+    <div class="field">
+      <label>قد (سانتی‌متر)</label>
+      <input type="number" id="in-height" inputmode="numeric" placeholder="مثلاً 178">
+    </div>
+
+    <div class="field">
+      <label>وزن (کیلوگرم)</label>
+      <input type="number" id="in-weight" inputmode="decimal" placeholder="مثلاً 72">
+    </div>
+
+    <div class="row-btns">
+      <button class="btn ghost" id="btn-skip-body">رد کردن</button>
+      <button class="btn primary" id="btn-save-body">ادامه</button>
+    </div>
+  </section>
+
+  <!-- ===== یادآور ===== -->
+  <section class="screen" id="s-reminder">
+    <h2 class="q-title">روز تمرین یادت بندازم؟</h2>
+    <p class="q-sub">فقط برای روزهای تمرین، نه چیز دیگه</p>
+    <div class="options">
+      <button class="opt" data-field="reminder" data-value="بله">
+        <b>آره، یادم بنداز</b><small>یه اعلان ساده در ساعت دلخواهت</small>
+      </button>
+      <button class="opt" data-field="reminder" data-value="خیر">
+        <b>نه، لازم نیست</b><small>خودم یادم می‌مونه</small>
+      </button>
+    </div>
+
+    <div class="field hidden" id="time-field">
+      <label>ساعت یادآوری</label>
+      <input type="time" id="in-time" value="18:00">
+      <button class="btn primary" id="btn-save-time">تأیید</button>
+    </div>
+  </section>
+
+  <!-- ===== نتیجه ===== -->
+  <section class="screen" id="s-result">
+    <div class="result-badge">برنامه‌ات آماده شد</div>
+    <h2 class="q-title" id="plan-name">برنامه</h2>
+    <p class="q-sub" id="plan-desc">توضیح برنامه</p>
+
+    <div class="card">
+      <h3 class="card-title">روزهای تمرین</h3>
+      <div id="plan-days"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">خلاصه مشخصات تو</h3>
+      <div class="summary" id="summary"></div>
+    </div>
+
+    <button class="btn primary big" id="btn-go-home">شروع کنیم</button>
+  </section>
+
+  <!-- ===== خانه (موقت) ===== -->
+  <section class="screen" id="s-home">
+    <header class="home-head">
+      <div>
+        <p class="hello" id="hello">سلام قهرمان</p>
+        <p class="sub" id="home-sub">آماده‌ای برای تمرین؟</p>
+      </div>
+      <div class="level-mini">
+        <img src="images/level-1.png" alt="سطح ۱" onerror="this.remove()">
+        <span>۱</span>
+      </div>
+    </header>
+
+    <div class="card level-card">
+      <div class="level-row">
+        <b>سطح ۱ — هرکول نوپا</b>
+        <span id="xp-text">۰ از ۳۰ امتیاز</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:4%"></div></div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">برنامه فعلی</h3>
+      <p class="plan-line" id="home-plan">—</p>
+      <p class="plan-line small" id="home-place">—</p>
+    </div>
+
+    <div class="card soon">
+      <h3 class="card-title">مرحله بعدی</h3>
+      <p class="plan-line small">لیست حرکات، ثبت ست‌ها و تایمر استراحت در بخش بعدی اضافه می‌شه.</p>
+    </div>
+
+    <button class="btn ghost" id="btn-edit">ویرایش اطلاعات من</button>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
